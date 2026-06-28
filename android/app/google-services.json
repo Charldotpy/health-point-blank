@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "323713765471",
+    "project_id": "health-point-blank",
+    "storage_bucket": "health-point-blank.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:323713765471:android:1e79d190fd8eb4a8bf0bea",
+        "android_client_info": {
+          "package_name": "com.example.health_point_blank"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCucb7msUm-iyKjC8QseA-yTELUgk1yNiQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

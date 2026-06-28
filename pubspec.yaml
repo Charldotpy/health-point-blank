@@ -7,6 +7,10 @@ environment:
   sdk: ^3.11.1
 
 dependencies:
+  cloud_firestore: ^6.6.0
+  crypto: ^3.0.7
+  email_validator: ^3.0.0
+  firebase_core: ^4.11.0
   flutter:
     sdk: flutter
 
