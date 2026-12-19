@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:health_point_blank/src/screens/home_screen.dart';
+
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
@@ -9,30 +11,36 @@ class OnboardingScreen extends StatelessWidget {
       body: OnboardingPagePresenter(
         pages: [
           OnboardingPageModel(
-            title: 'Fast, Fluid and Secure',
+            title: 'Point to Where it Hurts',
             description:
-                'Enjoy the best of the world in the palm of your hands.',
-            imageUrl: 'https://i.ibb.co/cJqsPSB/scooter.png',
-            bgColor: Colors.indigo,
+                'Interactive human model to REALLY pinpoint the problem.',
+            image: 'assets/images/onboarding/onboarding_1.png',
+            bgColor: Colors.red,
           ),
           OnboardingPageModel(
-            title: 'Connect with your friends.',
-            description: 'Connect with your friends anytime anywhere.',
-            imageUrl: 'https://i.ibb.co/LvmZypG/storefront-illustration-2.png',
-            bgColor: const Color(0xff1eb090),
+            title: 'Describe your Symptoms',
+            description: 'Diagnosis ranked based on how close they match your description.',
+            image: 'assets/images/onboarding/onboarding_2.png',
+            bgColor: Colors.orange,
           ),
           OnboardingPageModel(
-            title: 'Bookmark your favourites',
+            title: 'Keep in Touch',
             description:
-                'Bookmark your favourite quotes to read at a leisure time.',
-            imageUrl: 'https://i.ibb.co/420D7VP/building.png',
-            bgColor: const Color(0xfffeae4f),
+                'Save important contacts so you never forget them again.',
+            image: 'assets/images/onboarding/onboarding_3.png',
+            bgColor: Colors.yellow,
           ),
           OnboardingPageModel(
-            title: 'Follow creators',
-            description: 'Follow your favourite creators to stay in the loop.',
-            imageUrl: 'https://i.ibb.co/cJqsPSB/scooter.png',
-            bgColor: Colors.purple,
+            title: 'Help is a Call Away',
+            description: 'Quick access to your local helpline.\nSet your region at any time.',
+            image: 'assets/images/onboarding/onboarding_4.png',
+            bgColor: Colors.green,
+          ),
+          OnboardingPageModel(
+            title: 'Welcome to Health Point Blank!',
+            description: 'Health at your fingertips.\nHealth, point blank.',
+            image: 'assets/images/onboarding/onboarding_5.png',
+            bgColor: Colors.blue,
           ),
         ],
       ),
@@ -95,8 +103,8 @@ class _OnboardingPageState extends State<OnboardingPagePresenter> {
                           flex: 3,
                           child: Padding(
                             padding: const EdgeInsets.all(32.0),
-                            child: Image.network(
-                              item.imageUrl,
+                            child: Image.asset(
+                              item.image,
                               errorBuilder: (context, error, stackTrace) =>
                                   Icon(
                                     Icons.image_not_supported_outlined,
@@ -209,7 +217,11 @@ class _OnboardingPageState extends State<OnboardingPagePresenter> {
                       ),
                       onPressed: () {
                         if (_currentPage == _lastPage) {
-                          widget.onFinish?.call();
+                          Navigator.of(context).pushReplacement(
+                            MaterialPageRoute(
+                              builder: (context) => const HomeScreen(),
+                            ),
+                          );
                         } else {
                           _pageController.animateToPage(
                             _currentPage + 1,
@@ -244,14 +256,14 @@ class _OnboardingPageState extends State<OnboardingPagePresenter> {
 class OnboardingPageModel {
   final String title;
   final String description;
-  final String imageUrl;
+  final String image;
   final Color bgColor;
   final Color textColor;
 
   OnboardingPageModel({
     required this.title,
     required this.description,
-    required this.imageUrl,
+    required this.image,
     this.bgColor = Colors.blue,
     this.textColor = Colors.white,
   });
